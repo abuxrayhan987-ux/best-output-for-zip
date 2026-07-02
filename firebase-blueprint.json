@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role and contact information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string" },
+        "savedAddresses": { "type": "array" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Menu category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["name", "displayOrder"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Menu item.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "availability": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" }
+      },
+      "required": ["name", "description", "price", "category", "image"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "User cart.",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array" }
+      },
+      "required": ["items"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order details.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "items": { "type": "array" },
+        "deliveryAddress": { "type": "string" },
+        "areaZone": { "type": "string" },
+        "city": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "googleMapsLink": { "type": "string" },
+        "locationNotes": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "tax": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string" },
+        "estimatedDeliveryTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "customerId", "items", "total", "status"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Workspace table reservation.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "guests": { "type": "number" },
+        "specialNotes": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "date", "time", "guests", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User feedback / review.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "rating", "comment"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile records."
+    },
+    "/menuItems/{itemId}": {
+      "schema": "MenuItem",
+      "description": "Cafe menu items."
+    },
+    "/categories/{catId}": {
+      "schema": "Category",
+      "description": "Menu categories."
+    },
+    "/cart/{userId}": {
+      "schema": "Cart",
+      "description": "Shopping cart per user."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Order transactions."
+    },
+    "/reservations/{resId}": {
+      "schema": "Reservation",
+      "description": "Table and seat bookings."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Customer reviews."
+    }
+  }
+}

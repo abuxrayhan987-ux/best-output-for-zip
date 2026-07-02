@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper: is user authenticated
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // Helper: does the user match the request UID
+    function isOwner(userId) {
+      return isAuth() && request.auth.uid == userId;
+    }
+
+    // Helper: is the user an admin
+    function isAdmin() {
+      return isAuth() && (
+        request.auth.token.email == 'mdrayhan696.official@gmail.com' || (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        )
+      );
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuth();
+      allow create: if isAuth() && isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Menu items and Categories
+    match /menuItems/{itemId} {
+      allow read: if true; // Everyone can view
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+    match /categories/{catId} {
+      allow read: if true; // Everyone can view
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    // Cart: per-user document (where document ID is uid)
+    match /cart/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+    }
+
+    // Orders
+    match /orders/{orderId} {
+      // Customers can create their own orders. Only admin or owner can read. Only admin can update status.
+      allow create: if isAuth() && request.resource.data.customerId == request.auth.uid;
+      allow read: if isAuth() && (resource.data.customerId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // Reservations
+    match /reservations/{resId} {
+      // Guests and logged-in users can create. Only admin can read/write all, but users can read their own if email/id matches.
+      allow create: if true;
+      allow read: if isAdmin() || (isAuth() && (resource.data.customerId == request.auth.uid || resource.data.email == request.auth.token.email));
+      allow update, delete: if isAdmin();
+    }
+
+    // Reviews
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isAuth() && request.resource.data.customerId == request.auth.uid;
+      allow update, delete: if isAuth() && (resource.data.customerId == request.auth.uid || isAdmin());
+    }
+  }
+}

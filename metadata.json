@@ -1,0 +1,6 @@
+{
+  "name": "BrewNest Café",
+  "description": "A minimalist modern landing page for BrewNest Café in Bengaluru with custom interactive booking, menu overlays, and interactive elements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
